@@ -1,0 +1,71 @@
+/* Beweging op de BESTAANDE iconen: de vorm blijft gelijk, alleen onderdelen bewegen.
+   Speelt één keer als de kaart in beeld komt, en opnieuw bij hover (zie beweging.js). */
+.ai,.ai *{transform-box:fill-box}
+.ai{overflow:visible}
+.in .ai-teken>*{stroke-dasharray:100;animation:ai-teken 1.1s ease-out both}
+.in .ai-teken>*:nth-child(2){animation-delay:.15s}.in .ai-teken>*:nth-child(3){animation-delay:.3s}
+@keyframes ai-teken{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.in .ai-wijzer>path:last-child{transform-box:view-box;transform-origin:12px 12px;animation:ai-rond 1.2s cubic-bezier(.5,0,.3,1) both}
+@keyframes ai-rond{to{transform:rotate(360deg)}}
+.in .ai-schuif>rect{animation:ai-schuif .6s .1s both}
+@keyframes ai-schuif{from{transform:translate(-4px,-4px)}to{transform:none}}
+.in .ai-vink>path:nth-child(2){stroke-dasharray:12;animation:ai-vink .5s .3s both}
+@keyframes ai-vink{from{stroke-dashoffset:12}to{stroke-dashoffset:0}}
+.in .ai-schud{animation:ai-schud 1.1s both;transform-origin:50% 8%}
+@keyframes ai-schud{0%,100%{transform:none}15%{transform:rotate(16deg)}35%{transform:rotate(-13deg)}55%{transform:rotate(8deg)}75%{transform:rotate(-4deg)}}
+.in .ai-val{animation:ai-val .8s both}
+@keyframes ai-val{0%{transform:translateY(-8px);opacity:0}55%{transform:translateY(1px);opacity:1}75%{transform:translateY(-2px)}100%{transform:none}}
+.in .ai-munt{animation:ai-munt 1s both}
+@keyframes ai-munt{0%,50%,100%{transform:scaleX(1)}25%,75%{transform:scaleX(.1)}}
+.ai-groei rect{transform-origin:bottom}
+.in .ai-groei rect{animation:ai-groei .6s both}
+.in .ai-groei rect:nth-child(2){animation-delay:.15s}.in .ai-groei rect:nth-child(3){animation-delay:.3s}
+@keyframes ai-groei{from{transform:scaleY(0)}to{transform:none}}
+.in .ai-zwaai{animation:ai-zwaai 1.2s both;transform-origin:20% 20%}
+@keyframes ai-zwaai{0%,100%{transform:none}25%{transform:rotate(-12deg)}55%{transform:rotate(7deg)}80%{transform:rotate(-3deg)}}
+.in .ai-rij{animation:ai-rij 1.1s cubic-bezier(.2,.7,.3,1) both}
+@keyframes ai-rij{0%{transform:translateX(-9px);opacity:0}60%{transform:translateX(1.5px);opacity:1}80%{transform:translateX(-.5px)}100%{transform:none}}
+.in .ai-rij>circle:nth-child(1),.in .ai-rij>circle:nth-child(2){animation:ai-hobbel .25s .35s 3 ease-in-out}
+@keyframes ai-hobbel{50%{transform:translateY(-.6px)}}
+.ai-pop>*{transform-origin:center}
+.in .ai-pop>*{animation:ai-pop .45s both}
+.in .ai-pop>*:nth-child(2){animation-delay:.12s}.in .ai-pop>*:nth-child(3){animation-delay:.24s}.in .ai-pop>*:nth-child(4){animation-delay:.36s}
+@keyframes ai-pop{0%{transform:scale(0)}70%{transform:scale(1.25)}100%{transform:none}}
+.in .ai-zoek{animation:ai-zoek 1.2s ease-in-out both}
+@keyframes ai-zoek{0%,100%{transform:none}25%{transform:translate(-2px,-1px)}50%{transform:translate(2px,-1px)}75%{transform:translate(0,1px)}}
+.in .ai-stapel>*{animation:ai-stapel .5s both}
+.in .ai-stapel>*:nth-child(2){animation-delay:.12s}.in .ai-stapel>*:nth-child(3){animation-delay:.24s}
+@keyframes ai-stapel{from{transform:translateX(-6px);opacity:0}to{transform:none;opacity:1}}
+.in .ai-omlaag>path:first-child{animation:ai-omlaag .9s both}
+@keyframes ai-omlaag{0%{transform:translateY(-5px);opacity:0}50%{transform:translateY(1px);opacity:1}75%{transform:translateY(-1px)}100%{transform:none}}
+.in .ai-scan{animation:ai-scan 1s ease-in-out both;transform-origin:center}
+@keyframes ai-scan{0%,100%{transform:none}40%{transform:scale(.8)}}
+.in .ai-pijl{animation:ai-pijl 1s ease-in-out both}
+@keyframes ai-pijl{0%,100%{transform:none}35%{transform:translateX(4px)}60%{transform:translateX(-1px)}}
+.in .ai-zon{animation:ai-zon 1.8s ease-in-out both;transform-origin:center}
+@keyframes ai-zon{to{transform:rotate(90deg)}}
+.in .fi:has(.ai-zon){animation:ai-nacht 1.8s both}
+.in .ai-zon *{animation:ai-nachtlijn 1.8s both}
+@keyframes ai-nacht{0%,100%{background:var(--acc-s)}35%,65%{background:#2a2620}}
+@keyframes ai-nachtlijn{0%,100%{stroke:#2f6b4f}35%,65%{stroke:#f3e7c9}}
+@media (prefers-reduced-motion:reduce){.in .ai,.in .ai *,.in .fi{animation:none!important}}
+
+/* Zo werkt het: een stip reist langs de vier stappen */
+.tijdlijn{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:2.5rem}
+.tijdlijn .baan{position:absolute;left:12.5%;right:12.5%;top:23px;height:3px;background:var(--brd);border-radius:2px}
+.tijdlijn .reiziger{position:absolute;top:-6px;left:0;width:15px;height:15px;border-radius:50%;background:var(--acc);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.2);margin-left:-7px;animation:reis 10s infinite ease-in-out}
+@keyframes reis{0%,8%{left:0}25%,33%{left:33.3%}50%,58%{left:66.6%}75%,92%{left:100%}100%{left:0}}
+.halte{position:relative;text-align:center;z-index:1}
+.halte .ic{width:48px;height:48px;margin:0 auto .6rem;border-radius:14px;background:#f1ece2;display:flex;align-items:center;justify-content:center;animation:licht 10s infinite}
+.halte:nth-child(3) .ic{animation-delay:2.5s}.halte:nth-child(4) .ic{animation-delay:5s}.halte:nth-child(5) .ic{animation-delay:7.5s}
+@keyframes licht{0%,2%{background:#f1ece2;transform:none}6%{background:var(--acc-s);transform:scale(1.12)}10%,22%{background:var(--acc-s);transform:none}30%,100%{background:#f1ece2}}
+.halte b{font-size:.9rem}
+.tijdlijn+.gal{margin-top:1.5rem}
+
+/* Schermafbeeldingen komen kort na elkaar omhoog */
+.gal.kijk figure{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.gal.kijk.in figure{opacity:1;transform:none}
+.gal.kijk figure:nth-child(2){transition-delay:.12s}.gal.kijk figure:nth-child(3){transition-delay:.24s}.gal.kijk figure:nth-child(4){transition-delay:.36s}
+
+@media(max-width:900px){.tijdlijn{grid-template-columns:1fr 1fr}.tijdlijn .baan{display:none}.gal.kijk figure{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tijdlijn *{animation:none!important}.gal.kijk figure{opacity:1;transform:none;transition:none}}
