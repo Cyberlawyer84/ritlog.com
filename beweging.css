@@ -42,13 +42,24 @@
 @keyframes ai-scan{0%,100%{transform:none}40%{transform:scale(.8)}}
 .in .ai-pijl{animation:ai-pijl 1s ease-in-out both}
 @keyframes ai-pijl{0%,100%{transform:none}35%{transform:translateX(4px)}60%{transform:translateX(-1px)}}
-.in .ai-zon{animation:ai-zon 1.8s ease-in-out both;transform-origin:center}
-@keyframes ai-zon{to{transform:rotate(90deg)}}
-.in .fi:has(.ai-zon){animation:ai-nacht 1.8s both}
-.in .ai-zon *{animation:ai-nachtlijn 1.8s both}
-@keyframes ai-nacht{0%,100%{background:var(--acc-s)}35%,65%{background:#2a2620}}
-@keyframes ai-nachtlijn{0%,100%{stroke:#2f6b4f}35%,65%{stroke:#f3e7c9}}
+.ai-zon .maan{opacity:0}
+.ai-zon>*{transform-origin:center}
+.in .ai-zon>:not(.maan){animation:ai-zonweg 3s ease-in-out both}
+.in .ai-zon .maan{animation:ai-maan 3s ease-in-out both}
+@keyframes ai-zonweg{0%{opacity:1;transform:none}25%,75%{opacity:0;transform:rotate(90deg) scale(.4)}100%{opacity:1;transform:rotate(180deg)}}
+@keyframes ai-maan{0%,15%{opacity:0;transform:rotate(-40deg) scale(.5)}30%,70%{opacity:1;transform:none;stroke:#f3e7c9}85%,100%{opacity:0;transform:rotate(-40deg) scale(.5)}}
+.in .fi:has(.ai-zon){animation:ai-nacht 3s both}
+@keyframes ai-nacht{0%,100%{background:var(--acc-s)}25%,75%{background:#2a2620}}
 @media (prefers-reduced-motion:reduce){.in .ai,.in .ai *,.in .fi{animation:none!important}}
+
+/* Hero: een route die zich rustig achter de tekst en de telefoons tekent */
+.hero{position:relative;overflow:hidden}
+.hero>.con{position:relative;z-index:1}
+.hero-route{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.32}
+.hr-lijn{stroke-dasharray:1000;stroke-dashoffset:1000;animation:hr-lijn 16s ease-in-out infinite}
+@keyframes hr-lijn{0%,4%{stroke-dashoffset:1000}55%,88%{stroke-dashoffset:0}96%,100%{stroke-dashoffset:-1000}}
+.hr-pin{transform-box:fill-box;transform-origin:bottom;animation:hr-pin 16s infinite}
+@keyframes hr-pin{0%,50%{opacity:0;transform:translateY(-30px)}55%{opacity:1;transform:none}58%{transform:translateY(-8px)}61%,88%{opacity:1;transform:none}94%,100%{opacity:0}}
 
 /* Zo werkt het: een stip reist langs de vier stappen */
 .tijdlijn{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:2.5rem}
@@ -68,4 +79,4 @@
 .gal.kijk figure:nth-child(2){transition-delay:.12s}.gal.kijk figure:nth-child(3){transition-delay:.24s}.gal.kijk figure:nth-child(4){transition-delay:.36s}
 
 @media(max-width:900px){.tijdlijn{grid-template-columns:1fr 1fr}.tijdlijn .baan{display:none}.gal.kijk figure{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.tijdlijn *{animation:none!important}.gal.kijk figure{opacity:1;transform:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.hero-route *{animation:none!important}.hr-lijn{stroke-dashoffset:0}.tijdlijn *{animation:none!important}.gal.kijk figure{opacity:1;transform:none;transition:none}}
